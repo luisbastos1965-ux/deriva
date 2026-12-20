@@ -65,8 +65,8 @@ interface LeverConfig {
   group: "coast" | "marine";
   conceptKey: keyof typeof MB1_T3_GLOSSARY;
   costPer100: number;
-  coastEffect: number; // ajuda na estabilidade da linha de costa
-  southImpact: number; // penalização a sotamar (erosão a sul)
+  coastEffect: number;
+  southImpact: number;
 }
 
 const LEVERS: LeverConfig[] = [
@@ -157,7 +157,7 @@ const SEASON_INFO: Record<
     label: "Verão (Nortada)",
     waveStress: 20,
     upwellingBoost: 30,
-    desc: "Ondulação calma e vento de norte (upwelling forte: +produtividade piscícola).",
+    desc: "Ondulação calma e vento de norte (upwelling ativo: mais nutrientes para sardinha e carapau).",
   },
   winter_storm: {
     label: "Temporal de Inverno",
@@ -169,7 +169,7 @@ const SEASON_INFO: Record<
     label: "Águas Quentes / Calmaria",
     waveStress: 28,
     upwellingBoost: -15,
-    desc: "Pouca Nortada — upwelling fraco e stocks marinhos mais sensíveis à pesca.",
+    desc: "Pouca Nortada — upwelling fraco e stocks marinhos (ex.: sardinha e carapau) mais sensíveis à pesca.",
   },
 };
 
@@ -191,7 +191,7 @@ const MISSIONS: MissionConfig[] = [
     step: "1/5",
     label: "Ameaça na Frente Urbana",
     context:
-      "Aproxima-se um temporal de inverno. Mantém a estabilidade costeira ≥ 70% sem deixar o custo ficar Proibitivo.",
+      "Aproxima-se um temporal de inverno (como no Furadouro ou em Espinho). Mantém a costa ≥ 70% sem deixar o custo ficar Proibitivo.",
     hint: "Combina Alimentação Artificial moderada, Enrocamento ou Dunas em vez de pôr todas as obras pesadas a 100%.",
     synthesis:
       "Em temporais de inverno, nenhuma medida isolada resolve tudo com custo baixo — é preciso combinar proteção física e gestão.",
@@ -212,7 +212,7 @@ const MISSIONS: MissionConfig[] = [
     step: "2/5",
     label: "O Efeito Dominó a Sul",
     context:
-      "Os esporões protegem a norte mas erodem a sul. Mantém Costa ≥ 65% e reduz o Impacto a Sul para ≤ 20%.",
+      "Tal como acontece a sul dos esporões de Espinho e Cortegaça, travar a areia a norte erode a sul. Mantém Costa ≥ 65% e reduz o Impacto a Sul para ≤ 20%.",
     hint: "Baixa os Esporões (para 0%–20%) e compensa com Alimentação Artificial, Reabilitação Dunar ou Recuo Programado.",
     synthesis:
       "A deriva litoral norte–sul faz com que travar a areia num troço (barlamar) agrave a erosão nas praias vizinhas a sul (sotamar).",
@@ -254,7 +254,7 @@ const MISSIONS: MissionConfig[] = [
     step: "4/5",
     label: "ZEE, Upwelling & Pesca",
     context:
-      "Sem Nortada (upwelling fraco), os stocks estão em risco. Garante Stocks Marinhos ≥ 70% e Fiscalização da ZEE ≥ 60%.",
+      "Ao largo de Peniche e da costa ocidental, sem Nortada (upwelling fraco), os stocks de sardinha e carapau estão em risco. Garante Stocks ≥ 70% e Fiscalização ≥ 60%.",
     hint: "Reduz o Esforço de Pesca (quotas) para 30%–40% e reforça a Fiscalização da ZEE para 60%–80%.",
     synthesis:
       "Quando o upwelling enfraquece, há menos nutrientes e menor renovação de peixe. Quotas de pesca e vigilância na ZEE evitam a sobrepesca.",
@@ -388,7 +388,6 @@ export function DerivaSim() {
     LEVERS.forEach((l) => {
       const pct = levels[l.id] ?? 0;
       let eff = l.coastEffect;
-      // Em temporal de inverno, dunas sozinhas rendem menos
       if (l.id === "dunas" && season === "winter_storm") {
         eff *= 0.65;
       }
@@ -406,7 +405,6 @@ export function DerivaSim() {
 
     const fishing = levels.pesca_esforco ?? 0;
     const enforcement = levels.fiscalizacao_zee ?? 0;
-    // Stocks marinhos sobem com upwelling e fiscalização, descem com sobrepesca
     const fishStocks = Math.max(
       0,
       Math.min(
@@ -543,6 +541,7 @@ export function DerivaSim() {
   }, [sim.checksAllDone, holdProgress, missionId, completed]);
 
   const completedCount = MISSION_IDS.filter((id) => completed[id]).length;
+  const allMissionsDone = completedCount === MISSION_IDS.length;
 
   if (!started) {
     return (
@@ -734,7 +733,7 @@ export function DerivaSim() {
       />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-3 pb-24 space-y-3">
-        {/* Seletor de Missões (altura confortável min-h-[40px]) */}
+        {/* Seletor de Missões */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {MISSIONS.map((m) => {
             const active = m.id === missionId;
@@ -762,6 +761,23 @@ export function DerivaSim() {
             );
           })}
         </div>
+
+        {/* Selo de celebração quando todas as 5 missões estão concluídas */}
+        {allMissionsDone && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-500/45 bg-emerald-950/45 px-4 py-2.5 text-xs text-emerald-200">
+            <span className="inline-flex items-center gap-2 font-semibold">
+              <Trophy className="h-4 w-4 text-emerald-400" />
+              Percurso completo (5/5 missões)! Já podes gerar o relatório final com nota 20/20 ou explorar o Modo Livre.
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowReport(true)}
+              className="rounded-lg bg-emerald-500 px-3 py-1 text-[11px] font-bold text-stone-950 hover:bg-emerald-400"
+            >
+              Ver Relatório
+            </button>
+          </div>
+        )}
 
         {/* Card de Missão */}
         <div
@@ -894,6 +910,9 @@ export function DerivaSim() {
         <DerivaScene
           season={season}
           coastStability={sim.coastStability}
+          coastLabel={sim.coastLabel}
+          costLabel={sim.costLabel}
+          costStatus={sim.costStatus}
           southImpact={sim.southImpact}
           fishStocks={sim.fishStocks}
           esporoesPct={levels.esporoes ?? 0}
@@ -1108,7 +1127,11 @@ export function DerivaSim() {
           <button
             type="button"
             onClick={() => setShowReport(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 transition hover:bg-amber-400"
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-stone-950 transition ${
+              allMissionsDone
+                ? "bg-emerald-500 hover:bg-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.45)]"
+                : "bg-amber-500 hover:bg-amber-400"
+            }`}
           >
             <FileText className="h-4 w-4" />
             Concluir & Relatório
