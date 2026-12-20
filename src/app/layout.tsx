@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DERIVA — Dinâmica Costeira e ZEE",
+  title: "DERIVA — O Litoral e o Mar",
   description:
-    "Simulador sistémico mobile-first de deriva norte-sul, recuo de arribas, upwelling e gestão da ZEE portuguesa.",
+    "Simulador sistémico mobile-first de deriva litoral, defesa costeira, ZEE, upwelling e pesca sustentável.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

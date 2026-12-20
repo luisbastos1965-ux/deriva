@@ -4,47 +4,67 @@ export interface GlossaryEntry {
   pageRef?: string;
 }
 
-export const MB1_T3_GLOSSARY: Record<string, GlossaryEntry> = {
-  deriva_ns: {
-    term: "Deriva norte-sul",
+export const MB1_T3_GLOSSARY: Record<
+  | "deriva_litoral"
+  | "esporao"
+  | "alimentacao_artificial"
+  | "reabilitacao_dunar"
+  | "recuo_programado"
+  | "zee"
+  | "upwelling"
+  | "pesca_sustentavel",
+  GlossaryEntry
+> = {
+  deriva_litoral: {
+    term: "Deriva Litoral",
     definition:
-      "Corrente paralela à linha de praia, induzida pela aproximação oblíqua das ondas, que transporta sedimentos ao longo da costa ocidental portuguesa.",
-    pageRef: "MB1, p. 65",
+      "Transporte de sedimentos (areias) ao longo da costa provocado pela ondulação oblíqua. Em Portugal continental predomina o sentido norte–sul.",
+    pageRef: "MB1 · Tema 3",
   },
-  abrasao_marinha: {
-    term: "Abrasão marinha",
+  esporao: {
+    term: "Esporão (Barlamar vs. Sotamar)",
     definition:
-      "Desgaste da costa pela ação mecânica e química das ondas, correntes, marés e dos materiais que transportam, formando plataformas de abrasão e arribas fósseis.",
-    pageRef: "MB1, p. 64",
+      "Obra transversal de defesa costeira. Acumula areia a norte (barlamar), mas retém o transporte natural e agrava a erosão a sul (sotamar).",
+    pageRef: "MB1 · Tema 3",
   },
-  upwelling: {
-    term: "Upwelling",
+  alimentacao_artificial: {
+    term: "Alimentação Artificial de Praias",
     definition:
-      "Corrente marítima ascendente causada pela nortada no verão: afasta águas superficiais quentes e faz subir águas frias ricas em nutrientes, atraindo cardumes.",
-    pageRef: "MB1, p. 68–69",
+      "Reposição mecânica de areia nas praias em erosão. Protege a costa sem prejudicar os troços vizinhos, mas exige manutenção cara e regular.",
+    pageRef: "MB1 · Tema 3",
   },
-  nortada: {
-    term: "Nortada",
+  reabilitacao_dunar: {
+    term: "Reabilitação Dunar",
     definition:
-      "Vento de norte ou noroeste que sopra na costa ocidental de Portugal continental, sobretudo no verão.",
-    pageRef: "MB1, p. 69",
+      "Proteção natural do cordão dunar com vegetação autóctone e passadiços. É barata e sustentável, mas exige espaço e tempo para atuar.",
+    pageRef: "MB1 · Tema 3",
   },
-  plataforma_continental: {
-    term: "Plataforma continental",
+  recuo_programado: {
+    term: "Recuo Programado",
     definition:
-      "Extensão submersa da crosta continental até cerca dos 200 m de profundidade. Em Portugal é estreita (20 a 60 km), concentrando luz solar, plâncton e pescado.",
-    pageRef: "MB1, p. 66–68",
+      "Medida de ordenamento (POOC/POC) que afasta edifícios e infraestruturas da faixa de risco costeiro, reduzindo vulnerabilidades futuras.",
+    pageRef: "MB1 · Tema 3",
   },
   zee: {
     term: "Zona Económica Exclusiva (ZEE)",
     definition:
-      "Área marítima desde a linha de costa até às 200 milhas onde o Estado costeiro tem direito de exploração, gestão e conservação dos recursos naturais.",
-    pageRef: "MB1, p. 70",
+      "Faixa marítima até 200 milhas náuticas onde o Estado tem direitos soberanos de exploração de recursos (pesca, energia, minerais). A de Portugal é uma das maiores da Europa.",
+    pageRef: "MB1 · Tema 3",
   },
-  quotas_pesca: {
-    term: "Quotas de pesca",
+  upwelling: {
+    term: "Upwelling (Afloramento Costeiro)",
     definition:
-      "Quantidade máxima de capturas de determinada espécie autorizada à frota pesqueira de um país, no âmbito da Política Comum de Pescas.",
-    pageRef: "MB1, p. 75",
+      "Subida de águas frias e ricas em nutrientes do fundo do mar para a superfície, provocada pelos ventos de norte (Nortada) no verão, aumentando a produtividade piscícola.",
+    pageRef: "MB1 · Tema 3",
+  },
+  pesca_sustentavel: {
+    term: "Pesca Sustentável & Quotas",
+    definition:
+      "Gestão do esforço de pesca (quotas, defeso e seletividade das artes) para evitar a sobrepesca e permitir a regeneração dos stocks marinhos.",
+    pageRef: "MB1 · Tema 3",
   },
 };
+
+// Aliases de compatibilidade caso o CurricularTooltip importe outros nomes
+export const MB1_T2_GLOSSARY = MB1_T3_GLOSSARY;
+export const MB1_DERIVA_GLOSSARY = MB1_T3_GLOSSARY;
