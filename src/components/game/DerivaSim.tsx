@@ -27,6 +27,7 @@ import { GameHud, HudMetric } from "@/components/shared/GameHud";
 import { CurricularTooltip } from "@/components/shared/CurricularTooltip";
 import { ReportScreen, ScenarioSummary } from "@/components/shared/ReportScreen";
 import { TitleScreen } from "@/components/shared/TitleScreen";
+import { DerivaScene } from "@/components/game/DerivaScene";
 import { MB1_T3_GLOSSARY } from "@/lib/glossary";
 
 type SeasonMode = "summer_nortada" | "winter_storm" | "drought_calm";
@@ -84,7 +85,7 @@ const LEVERS: LeverConfig[] = [
     id: "esporoes",
     name: "Esporões / Molhes",
     shortName: "Esporões",
-    tag: "Retém a norte · Erodiu a sul",
+    tag: "Retém a norte · Erode a sul",
     group: "coast",
     conceptKey: "esporao",
     costPer100: 26,
@@ -888,6 +889,21 @@ export function DerivaSim() {
             )}
           </div>
         </div>
+
+        {/* Corte Animado do Litoral, Upwelling & ZEE */}
+        <DerivaScene
+          season={season}
+          coastStability={sim.coastStability}
+          southImpact={sim.southImpact}
+          fishStocks={sim.fishStocks}
+          esporoesPct={levels.esporoes ?? 0}
+          dunasPct={levels.dunas ?? 0}
+          recuoPct={levels.recuo ?? 0}
+          enrocamentoPct={levels.enrocamento ?? 0}
+          alimentacaoPct={levels.alimentacao ?? 0}
+          pescaPct={levels.pesca_esforco ?? 0}
+          fiscalizacaoPct={levels.fiscalizacao_zee ?? 0}
+        />
 
         {/* Estado Sazonal: Upwelling, Linha de Costa & Stocks */}
         <div className="rounded-2xl border border-stone-800/80 bg-stone-900/90 px-4 py-3 space-y-2.5">
